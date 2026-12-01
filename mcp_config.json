@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "oppalerts": {
+      "serverUrl": "https://mcp.oppalerts.com/mcp"
+    }
+  }
+}

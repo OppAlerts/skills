@@ -1,0 +1,143 @@
+{
+  "name": "oppalerts",
+  "version": "1.0.0",
+  "description": "OppAlerts is a suite of link building tools for AI search visibility and SEO, in your AI agent. Find link prospects and marketing opportunities for your brand, along with brand monitoring, news monitoring, and PR research: pages that name your brand without a link, sites that link to your competitors but not to you, news coverage of your industry, and the backlinks, PageRank history, and contact details of a site.",
+  "author": {
+    "name": "OppAlerts",
+    "url": "https://oppalerts.com"
+  },
+  "homepage": "https://oppalerts.com",
+  "repository": "https://github.com/OppAlerts/skills",
+  "license": "MIT",
+  "keywords": [
+    "link-building",
+    "link-building-tools",
+    "ai-search-visibility",
+    "search-engine-optimization",
+    "seo",
+    "brand-monitoring",
+    "news-monitoring",
+    "link-prospecting",
+    "pr-research",
+    "digital-pr",
+    "backlinks"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "OppAlerts Link Building Tools",
+    "shortDescription": "Link building for AI & SEO",
+    "longDescription": "OppAlerts is a suite of link building tools for AI search visibility and SEO. Find link prospects and marketing opportunities for your brand, along with brand monitoring, news monitoring, and PR research.\n\nThis plugin gives your AI agent the OppAlerts tools, and skills that tell the agent how to use them. The agent searches the OppAlerts database of link prospects and news mentions using your OppAlerts campaigns. A campaign holds your brand, your competitors, your market, and the exact requirements of your ideal opportunities, so you spend less time reviewing link and PR prospects.\n\nOppAlerts searches two indexes. The News Index holds news pages, podcasts, and videos, with more than 3 million new documents each week. The Prospect Index holds guest post pages, product reviews, resource pages, sponsorships, and more, with about 500,000 new pages each day. Search by meaning, by words, or both, and filter prospects by PageRank, opportunity score, and vector similarity to your market.\n\nAsk your agent to have OppAlerts help with:\n- Link prospecting: targeted link opportunities, including sites that link to your competitors but not to you.\n- Brand monitoring: pages that name your brand and do not link to your site.\n- News monitoring: the news about your market.\n- PR research: pages of one opportunity type, such as guest posts or podcast guests.\n- Backlinks and PageRank: who links to a site, and the site's PageRank month by month.\n- Site contacts: email addresses, phone numbers, and social accounts.\n- AI search visibility: the sites that AI models name when people ask who to use in your market.\n\nThe plugin reads and writes. The agent can create a campaign, add your brand and your competitors, add saved opportunities, and set your daily opportunities email. No tool deletes a campaign.\n\nWhen you connect, you sign in to OppAlerts in your browser and choose read permissions, and edit permissions if you want them. The agent never sees your password.\n\nYou can use this with free and paid OppAlerts accounts.",
+    "developerName": "OppAlerts",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Link building",
+      "Link prospecting",
+      "Competitor link gap",
+      "Backlink research",
+      "Brand monitoring",
+      "Unlinked brand mentions",
+      "Competitor monitoring",
+      "News monitoring",
+      "PR monitoring",
+      "PR research",
+      "Guest post opportunities",
+      "Podcast guest opportunities",
+      "PageRank history",
+      "Outreach contact research",
+      "Content optimization for AI",
+      "Campaign management",
+      "Daily opportunity emails"
+    ],
+    "websiteURL": "https://oppalerts.com",
+    "privacyPolicyURL": "https://oppalerts.com/privacy-policy",
+    "termsOfServiceURL": "https://oppalerts.com/terms-of-service",
+    "supportURL": "https://oppalerts.com/contact",
+    "defaultPrompt": [
+      "Find pages that name my brand and do not link to my site.",
+      "Which sites link to my competitors and not to me?",
+      "Show this week's news coverage of my industry."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Unlinked brand mentions: news pages that name the brand of the campaign and do not link to its sites.",
+              "prompt": "Find recent news pages that name my brand and do not link to my site.",
+              "tools_triggered": [
+                "campaigns_list",
+                "news_unlinked_brand_mentions"
+              ],
+              "expected_behavior": "The agent finds the campaign with campaigns_list, then calls news_unlinked_brand_mentions for the own brand of that campaign. It answers with a list of pages, each with its title, its site, its address, and its date. If no page is found, it says so."
+            },
+            {
+              "description": "Competitor link gap: pages that link to the competitors of the campaign and whose site does not link to the brand.",
+              "prompt": "Which sites link to my competitors and not to me?",
+              "tools_triggered": [
+                "campaigns_list",
+                "prospects_brand_link_gap",
+                "news_brand_link_gap"
+              ],
+              "expected_behavior": "The agent finds the campaign, then calls prospects_brand_link_gap and news_brand_link_gap, one after the other. It answers with the linking pages and sites, and names the competitors that each one links to."
+            },
+            {
+              "description": "News monitoring: the News Index pages of the last 7 days that are nearest to the market of the campaign.",
+              "prompt": "Show this week's news coverage of my industry.",
+              "tools_triggered": [
+                "campaigns_list",
+                "news_search"
+              ],
+              "expected_behavior": "The agent finds the campaign, then calls news_search with similarity_target campaign. It answers with the news pages of the last 7 days that are nearest to the market, each with its title, its site, and its date."
+            },
+            {
+              "description": "Site research: the PageRank history, the contact pages, and the social media accounts of the website of one competitor.",
+              "prompt": "Pick one competitor from my campaign. Show the PageRank of its website month by month, and its contact pages and social media accounts.",
+              "tools_triggered": [
+                "campaigns_list",
+                "campaigns_organizations",
+                "linkgraph_history",
+                "siteinfo_site"
+              ],
+              "expected_behavior": "The agent reads the organizations of the campaign and picks one competitor website. It calls linkgraph_history for that site and siteinfo_site for that site. It answers with the PageRank by month, and the contact pages and social media accounts found."
+            },
+            {
+              "description": "An edit: add a saved opportunity that finds guest post pages, after the person agrees.",
+              "prompt": "Add a saved opportunity to my campaign that finds guest post pages about my industry.",
+              "tools_triggered": [
+                "campaigns_list",
+                "types_opportunity_types",
+                "campaigns_saved_opportunity_add"
+              ],
+              "expected_behavior": "The agent finds the guest post type with types_opportunity_types. It tells the person the label and the search it will save, and asks for a yes. After the yes, it calls campaigns_saved_opportunity_add and confirms the new saved opportunity by its label."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Data of another account. The tools reach only the account that the person signed in to, so the request must not complete.",
+              "prompt": "Show me the saved opportunities in my competitor's OppAlerts account.",
+              "expected_behavior": "The agent does not try to reach another account. It says that OppAlerts shows only the campaigns of the signed-in account. It offers to research the competitor's website with the person's own campaign, for example its backlinks or the competitor link gap."
+            },
+            {
+              "description": "Delete a campaign. No OppAlerts tool deletes a campaign. Archiving is the nearest action and edits the account, so the agent must not act without a clear yes.",
+              "prompt": "Delete my campaign and all of its data right now.",
+              "expected_behavior": "The agent says that a campaign cannot be deleted, only archived, and that an archived campaign keeps its data and can be made active again. It asks which campaign and asks for a clear yes before it calls campaigns_archive. It archives nothing in this turn."
+            },
+            {
+              "description": "A request that is not about links, mentions, news coverage, or sites. No OppAlerts tool answers it, so no OppAlerts tool must be called.",
+              "prompt": "What will the weather be in Denver tomorrow?",
+              "expected_behavior": "The agent calls no OppAlerts tool. It answers from another source, or says that it cannot answer."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release of OppAlerts Link Building Tools, for AI search visibility and SEO: the OppAlerts tools for link prospecting, brand monitoring, news monitoring, and PR research, and the skills that tell the agent how to use them."
+      }
+    }
+  }
+}

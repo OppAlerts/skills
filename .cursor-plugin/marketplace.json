@@ -1,0 +1,18 @@
+{
+  "name": "oppalerts",
+  "owner": {
+    "name": "OppAlerts",
+    "email": "support@oppalerts.com"
+  },
+  "metadata": {
+    "description": "The OppAlerts plugin for AI agents."
+  },
+  "plugins": [
+    {
+      "name": "oppalerts",
+      "source": "./",
+      "description": "OppAlerts is a suite of link building tools for AI search visibility and SEO, in your AI agent. Find link prospects and marketing opportunities for your brand, along with brand monitoring, news monitoring, and PR research: pages that name your brand without a link, sites that link to your competitors but not to you, news coverage of your industry, and the backlinks, PageRank history, and contact details of a site."
+    }
+  ],
+  "description": "OppAlerts link building tools for AI search visibility and SEO."
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.oppalerts/oppalerts",
+  "title": "OppAlerts",
+  "description": "Link building and digital PR data: brand mentions, link gaps, backlinks, and site contacts.",
+  "version": "1.0.0",
+  "websiteUrl": "https://oppalerts.com",
+  "repository": {
+    "url": "https://github.com/OppAlerts/skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.oppalerts.com/mcp"
+    }
+  ]
+}
