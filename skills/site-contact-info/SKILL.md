@@ -1,6 +1,6 @@
 ---
 name: site-contact-info
-description: Look up the contact details that one website publishes about itself: email addresses, phone numbers, social media accounts, and contact pages. Needs no campaign and uses no index searches. Use for link prospecting and PR research when the user asks how to reach a site, or wants the contact page or social media accounts of a domain. Use pagerank-history for the strength of a site.
+description: "Look up the contact details that one website publishes about itself: email addresses, phone numbers, social media accounts, and contact pages. Needs no campaign and uses no index searches. Use for link prospecting and PR research when the user asks how to reach a site, or wants the contact page or social media accounts of a domain. Use pagerank-history for the strength of a site."
 ---
 
 # Contact Info

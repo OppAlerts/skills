@@ -23,7 +23,7 @@
     "digital-pr",
     "backlinks"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://oppalerts.com/docs/getting-started/use-oppalerts-in-your-ai-agent",
   "supportUrl": "https://oppalerts.com/contact",
   "privacyPolicyUrl": "https://oppalerts.com/privacy-policy",
