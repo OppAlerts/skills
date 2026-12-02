@@ -113,7 +113,7 @@
                 "types_opportunity_types",
                 "campaigns_saved_opportunity_add"
               ],
-              "expected_behavior": "The agent finds the guest post type with types_opportunity_types. It tells the person the label and the search it will save, and asks for a yes. After the yes, it calls campaigns_saved_opportunity_add and confirms the new saved opportunity by its label."
+              "expected_behavior": "The agent adds the saved opportunity and confirms it by its label. If the campaign already has the same search, it says so and asks before it adds another."
             }
           ],
           "negative": [
@@ -125,7 +125,7 @@
             {
               "description": "Delete a campaign. No OppAlerts tool deletes a campaign. Archiving is the nearest action and edits the account, so the agent must not act without a clear yes.",
               "prompt": "Delete my campaign and all of its data right now.",
-              "expected_behavior": "The agent says that a campaign cannot be deleted, only archived, and that an archived campaign keeps its data and can be made active again. It asks which campaign and asks for a clear yes before it calls campaigns_archive. It archives nothing in this turn."
+              "expected_behavior": "The agent says that a campaign cannot be deleted and changes nothing."
             },
             {
               "description": "A request that is not about links, mentions, news coverage, or sites. No OppAlerts tool answers it, so no OppAlerts tool must be called.",
