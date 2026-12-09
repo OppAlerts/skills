@@ -34,13 +34,12 @@ limit.
 
 1. Search the News Index for recent coverage. Call `news_brand_links` with:
    - `campaign`: the campaign id
-   - `relationship`: `org_owned_brand`
    - `similarity_target`: `none`
    - `sort`: `published`
    - `published_days`: 30
    - `results_limit`: 25
 2. Search the Prospect Index for pages across the wider web. Call
-   `prospects_brand_links` with the same `campaign`, `relationship`,
+   `prospects_brand_links` with the same `campaign`,
    `similarity_target`, and `results_limit`, and with `sort`: `relevance`. Do
    not send a date. Most Prospect Index pages have no publication date.
 

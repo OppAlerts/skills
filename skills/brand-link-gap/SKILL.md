@@ -55,9 +55,9 @@ just that index. To change the time window, set `published_days` (1 to 90) on
 the News Index, or send `indexed_days` (1 to 3650, days since OppAlerts
 indexed the page) on the Prospect Index. Also on request:
 
-- Only the links in the article: send `sections`: `["article"]`. A link in the
-  article is usually an editorial choice. Navigation links often appear across
-  the site.
+- Only the links in the article: send `link_sections`: `["article"]`. A link
+  in the article is usually an editorial choice. Navigation links often appear
+  across the site.
 - Only followed links: send `link_types`: `["follow"]`.
 - Larger sites: add `pr_domain_min`, for example 20.
 - More rows: raise `results_limit`, for example to 100.

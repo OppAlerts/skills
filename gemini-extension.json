@@ -1,6 +1,6 @@
 {
   "name": "oppalerts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OppAlerts is a suite of link building tools for AI search visibility and SEO, in your AI agent. Find link prospects and marketing opportunities for your brand, along with brand monitoring, news monitoring, and PR research: pages that name your brand without a link, sites that link to your competitors but not to you, news coverage of your industry, and the backlinks, PageRank history, and contact details of a site.",
   "mcpServers": {
     "oppalerts": {

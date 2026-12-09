@@ -41,18 +41,22 @@ the site is and how its score has changed.
 
 1. Call `linkgraph_history` with:
    - `hosts`: the list of hosts
-   - `sort`: `as_sent` for one host, or when the user gave an order.
-     `pr_domain` to compare several sites, the strongest domain first.
-     `pr_host` when the user asks about the host itself, for example
-     a blog on its own subdomain. `pr_domain_change` when the user
-     asks which sites grew or fell the most.
+
+   Do not send `sort`. The answer is always in the order of `hosts`. For
+   another order, sort `results` yourself after the answer:
+   `results[x].pr_newest.domain` to compare several sites, the strongest
+   domain first. `results[x].pr_newest.host` when the user asks about the
+   host itself, for example a blog on its own subdomain.
+   `results[x].pr_change.domain` when the user asks which sites grew or
+   fell the most.
 
 This tool has its own daily limit, separate from the index search limit and
 the one-search-at-a-time rule. Check `account_calls_left` under `tools`.
 
 ## What to include in the results
 
-For each host, in the order of the answer:
+For each host, in the order of the answer, or in the order that you sorted
+`results`:
 
 - The host as the user sent it (`query`).
 - If `found` is false, the PageRank database has no data for the host.

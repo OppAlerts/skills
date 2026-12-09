@@ -50,9 +50,10 @@ for the request.
 
 1. Call `siteinfo_site` with:
    - `site`: the domain, the subdomain, or the URL
-2. If `truncated` names a field that the user needs, call `siteinfo_site`
-   again with the same `site` and `full` set to true. The answer can be very
-   large.
+2. Each list of the answer has at most 1,000 members. If `truncated` names
+   a field that the user needs, tell the user that the answer shows only the
+   first 1,000 members of that field, and give the full number from
+   `truncated`.
 3. If `hosts` lists a separate host, such as a blog host, and the user wants
    to pitch an article, offer to look up that host too. A separate blog host
    often accepts articles.

@@ -51,8 +51,8 @@ only for details you can't work out, including the daily email settings.
 1. If you can open web pages, read the home page title, meta tags, JSON-LD,
    and main content. The home page is usually enough. Read the About page too
    if there is one.
-2. Call `siteinfo_site` with `site`: the website of the user. Do not
-   send `full`. Read these parts of `record`: `titles`, `metas`
+2. Call `siteinfo_site` with `site`: the website of the user. Read
+   these parts of `record`: `titles`, `metas`
    (`description` and `og:site_name`), `paths` (for example the about
    and contact pages), and `accounts`. If `found` is false, OppAlerts
    has no stored data for the site.
@@ -126,7 +126,7 @@ Prepare the first four items and ask the user for the email settings.
   send hour, and the time zone. Suggest no value and never guess one.
 
 Check the websites: call `linkgraph_history` with `hosts`: every host of the
-own brand and of the competitors (at most 100), and `sort`: `as_sent`. If
+own brand and of the competitors (at most 100). If
 `found` is false for a host, OppAlerts has no PageRank data for it. Ask the
 user to check the spelling.
 
@@ -150,9 +150,9 @@ Call `campaigns_create` with:
 Keep the campaign ID from the response (`campaign.id`). Send it as `campaign`
 in each later call.
 
-The new campaign has 5 saved opportunities: Brand Mentions, Brand
-Unlinked Mentions, Brand Link Gap, Competitor Mentions, and Competitor
-Links. The daily opportunities email is off until step 8.
+The new campaign has 6 saved opportunities: Brand Links, Brand Mentions,
+Brand Unlinked Mentions, Brand Link Gap, Competitor Links, and Competitor
+Mentions. The daily opportunities email is off until step 8.
 
 ## Step 5. Set the taxonomy presets
 
@@ -294,8 +294,8 @@ the industry or the description is wrong.
   or `types_content_types` again and send the exact value.
 - `label_taken`: the campaign has a saved opportunity with that label.
   Send the label of the type with its value after it, in brackets.
-- `type_limit`, `active_opportunity_limit`, or `opportunity_limit`: no more
-  opportunity types fit. Relay the error message. Add no more.
+- `active_opportunity_limit`: no more opportunity types fit. Relay the
+  error message. Add no more.
 - `bad_email` or `first_name_empty`: ask the user for the correct
   value.
 - `not_ready`: the sentence lists what is missing. Do the step for each

@@ -57,9 +57,9 @@ Explain OppAlerts in plain language using only the facts below.
   brand names and the host names. The link searches look for links to
   the websites.
 - A saved opportunity is a search that the campaign runs each day: a
-  brand search or an opportunity type. A new campaign starts with five:
-  Brand Mentions, Brand Unlinked Mentions, Brand Link Gap, Competitor
-  Mentions, and Competitor Links.
+  brand search or an opportunity type. A new campaign starts with six:
+  Brand Links, Brand Mentions, Brand Unlinked Mentions, Brand Link Gap,
+  Competitor Links, and Competitor Mentions.
 - The daily opportunities email is one email a day with the new pages
   of each saved opportunity. The user sets the address, the hour, and
   the time zone. It is off until the user sets it.
